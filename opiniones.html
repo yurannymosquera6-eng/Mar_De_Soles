@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/opiniones.css" />
+  <title>Mar de Soles - Opiniones</title>
+</head>
+
+<body>
+  <!-- HEADER original -->
+  <header class="encabezado">
+    <nav class="titulo">
+      <a class="titu" href="index.html">Inicio</a>
+      <a class="titu" href="/promociones.html">Promociones</a>
+      <a class="titu" href="/opiniones.html">Opiniones</a>
+      <img class="cart" src="/img/bolsa-2.png" alt="Carrito" />
+      <img
+        onclick="window.location.href='registro.html'"
+        class="cart_2"
+        src="/img/usuario.png"
+        alt="Usuario"
+      />
+    </nav>
+    
+
+    <div id="catalogo" class="productos-lista"></div>
+
+    <img class="img" src="/img/logo.jpeg" alt="logo empresa" />
+    <h2 class="slogan">Realza tu belleza <br />natural de tu piel</h2>
+    <h3 class="DESCUBRE">
+      Descubre productos de skincare que nutren y revitalizan
+    </h3>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="contenedor-opiniones">
+    <div id="listaOpiniones"></div>
+  </main>
+
+  <!-- FOOTER original -->
+  <footer class="footer">
+    <article class="footer-2">
+      <img class="imagenes" src="img/facebook (2).png" alt="Facebook" />
+      <img class="imagenes" src="img/twiter (2).png" alt="Twiter" />
+      <img class="imagenes" src="img/gmail (2).png" alt="Gmail" />
+      <img class="imagenes" src="img/intagram.png" alt="Instagram" />
+    </article>
+    <p class="copyright">
+      © 2025 Mar De Soles | Todos los derechos reservados
+    </p>
+  </footer>
+
+  <!-- WHATSAPP -->
+  <a href="https://w.app/mardsoles_com" target="_blank" id="whatsapp-link">
+    <img src="/img/whatsapp.png" alt="WhatsApp" id="whatsapp-icon" />
+  </a>
+
+  <!-- SCRIPT para mostrar opiniones -->
+ <script>
+  // 🧹 Limpiar opiniones de prueba automáticamente una sola vez
+if (!localStorage.getItem("opinionesLimpias")) {
+  localStorage.removeItem("opiniones"); // <-- cambia el nombre si tu clave es distinta
+  localStorage.setItem("opinionesLimpias", "true"); // marca que ya se limpió una vez
+}
+
+const listaOpiniones = document.getElementById("listaOpiniones");
+const opiniones = JSON.parse(localStorage.getItem("opiniones")) || [];
+
+if (opiniones.length === 0) {
+  listaOpiniones.innerHTML =
+    "<p class='sin-opiniones'>No hay opiniones todavía. ¡Sé el primero en opinar!</p>";
+} else {
+  opiniones.forEach((op, index) => {
+    const contenedor = document.createElement("div");
+    contenedor.classList.add("opinion");
+
+    const fechaSolo = op.fecha.split(",")[0];
+
+    contenedor.innerHTML = `
+      <p class="nombre">${op.nombre}</p>
+      <p class="fecha">${fechaSolo}</p>
+      <p class="texto">${op.opinion}</p>
+
+      <!-- Botones de like/dislike -->
+      <div class="like-box">
+        <button class="like-btn" id="like-${index}">
+          👍 <span>0</span>
+        </button>
+        <button class="dislike-btn" id="dislike-${index}">
+          👎 <span>0</span>
+        </button>
+      </div>
+    `;
+    listaOpiniones.appendChild(contenedor);
+  });
+}
+
+// Funcionalidad básica (incrementar contadores)
+document.addEventListener("click", (e) => {
+  if (e.target.closest(".like-btn")) {
+    const span = e.target.closest(".like-btn").querySelector("span");
+    span.textContent = parseInt(span.textContent) + 1;
+  } else if (e.target.closest(".dislike-btn")) {
+    const span = e.target.closest(".dislike-btn").querySelector("span");
+    span.textContent = parseInt(span.textContent) + 1;
+  }
+});
+</script>
+
+
+
+
+</body>
+</html>

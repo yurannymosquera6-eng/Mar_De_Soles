@@ -1,0 +1,271 @@
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-size: 16px;
+    font-family: "Poppins", sans-serif;
+    text-decoration: none;
+    color: black;
+}
+
+.encabezado{
+    width: 100%;
+    height: 20vh;
+   font-family: 'Poppins', sans-serif;
+   background-color: #FFEBF9;
+}
+
+.titulo{
+    position: absolute;
+    left: 60%;
+    top: -15px;
+    font-size: 55px;
+    color: white;
+   font-family: 'Poppins', sans-serif;
+  
+}
+
+.titulo a:hover{
+  color: #ef45a8;
+}
+
+.img{
+    width: 100px;
+    height: 100px;
+    right: 90%;
+    position: absolute;
+    margin-top: 13px;
+}
+
+.slogan{
+    left: 10%;
+    position: absolute;
+    top: 25px;
+    font-family: "Poppins", sans-serif;
+}
+
+.DESCUBRE{
+left: 10%;
+    position: absolute;
+    top: 85px;
+    font-size: 10px;
+    color:  #E3A8BD;
+   font-family: 'Poppins', sans-serif;
+}
+
+.cart {
+  position: absolute;  
+  top: 40px;           
+  right: -130px;         
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: auto;
+}
+
+.cart_2{
+  position: absolute; 
+  top: 40px;          
+  right: -70px;        
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: auto;
+}
+
+
+.footer-2{
+  text-align: center;
+}
+ 
+.imagenes{
+  width: 35px ;
+  height: 35px;
+}
+
+
+.copyright{
+  margin-top: 10px;
+  margin-left: 480px;
+  color: #000;
+}
+.footer {
+  background-color: #f5d3ea;
+  color: #fff; 
+  padding: 30px 0;
+  font-family: Arial, sans-serif;
+  height: 100px;
+}
+
+ #whatsapp-link {
+    position: fixed; 
+    bottom: 20px;    
+    right: 20px;     
+    z-index: 1000;   
+}
+
+#whatsapp-icon {
+    width: 70px;     
+    height: 70px;   
+    border-radius: 50%;  
+}
+
+#listaOpiniones {
+  display: flex;
+  flex-wrap: wrap;        /* Permite que se acomoden en varias filas */
+  justify-content: center; /* Centra las tarjetas */
+  gap: 10px;              /* Espacio entre tarjetas */
+  margin: 30px auto;
+  max-width: 90%;
+  padding: 10px;
+}
+
+/* Ajustamos las tarjetas de opinión */
+.opinion {
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(239, 69, 168, 0.15);
+  padding: 12px 18px;
+  width: 280px;             /* Tamaño fijo para que se organicen bien */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.opinion:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(239, 69, 168, 0.25);
+}
+
+
+
+.opinion:hover {
+  transform: scale(1.01);
+  box-shadow: 0 3px 10px rgba(239, 69, 168, 0.2);
+}
+
+.opinion .nombre {
+  font-weight: bold;
+  color: #ef45a8;
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+
+.opinion .fecha {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.opinion .texto {
+  font-size: 13px;
+  color: #333;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.like-box {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.like-btn, .dislike-btn {
+  border: 1px solid #ef45a8;
+  background: none;
+  color: #ef45a8;
+  border-radius: 15px;
+  padding: 3px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.like-btn:hover, .dislike-btn:hover {
+  background-color: #ffe4f4;
+  box-shadow: 0 0 4px #ef45a8;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.footer {
+  margin-top: auto;
+}
+
+.comentarios {
+  padding: 2rem;
+  background-color: #fff8f8;
+  font-family: 'Poppins', sans-serif;
+}
+
+.comentarios h2 {
+  color: #d46aa0;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.comentarios-scroll {
+  display: flex;
+  overflow-x: auto;  /* Permite scroll horizontal */
+  gap: 1.2rem;
+  padding: 10px;
+  scroll-snap-type: x mandatory; /* hace que se alineen al hacer scroll */
+}
+
+.comentario {
+  flex: 0 0 auto; /* Evita que se ajusten al ancho */
+  width: 250px;
+  border: 1px solid #f3d6e2;
+  border-radius: 15px;
+  background: white;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  scroll-snap-align: start; /* Alinea bien cada tarjeta */
+  transition: transform 0.3s;
+}
+
+.comentario:hover {
+  transform: translateY(-5px);
+}
+
+.comentario p {
+  color: #444;
+  font-size: 0.95rem;
+  margin-bottom: 0.8rem;
+}
+
+.comentario span {
+  font-weight: bold;
+  color: #d46aa0;
+  font-size: 0.85rem;
+}
+
+/* Opcional: oculta scrollbar (queda más limpio) */
+.comentarios-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* asegura que ocupe toda la pantalla */
+}
+
+header, .encabezado {
+  flex-shrink: 0; /* evita que el header se colapse o desaparezca */
+  width: 100%;
+  background-color: #FFEBF9; /* vuelve a aplicar el rosado */
+  z-index: 100; /* lo mantiene visible sobre otros elementos */
+}
